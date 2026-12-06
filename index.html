@@ -4,14 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description"
-        content="Swipo — приложение для Android. Скачайте Swipo в Google Play или RuStore.">
-  <title>Swipo — приложение для Android</title>
+        content="Swipo — визуальная лента без рекламы. Листай изображения свайпами, находи новые идеи и сохраняй любимые работы в коллекции.">
+  <title>Swipo — визуальная лента для вдохновения</title>
   <link rel="icon" href="./assets/swipo.ico" type="image/x-icon">
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -19,24 +17,22 @@
       min-height: 100svh;
       display: grid;
       place-items: center;
-      padding: clamp(20px, 5vw, 56px);
+      padding: clamp(24px, 5vw, 56px);
       background: #faf9fc;
       color: #18171c;
       font: 16px/1.5 system-ui, sans-serif;
     }
 
     .landing {
-      width: min(100%, 860px);
+      width: min(100%, 940px);
       display: grid;
       grid-template-columns: minmax(0, 1fr) 248px;
       align-items: center;
-      gap: clamp(32px, 7vw, 88px);
+      gap: clamp(32px, 7vw, 80px);
     }
 
     .logo {
       display: block;
-      width: 88px;
-      height: 88px;
       margin-bottom: 16px;
       border-radius: 22px;
       object-fit: contain;
@@ -44,16 +40,23 @@
 
     h1 {
       margin: 0;
-      font-size: clamp(44px, 8vw, 68px);
-      line-height: 1.05;
-      letter-spacing: -0.04em;
+      font-size: clamp(48px, 8vw, 72px);
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .tagline {
+      margin: 14px 0 8px;
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 700;
+      line-height: 1.2;
     }
 
     .description {
-      max-width: 40ch;
-      margin: 16px 0 28px;
+      max-width: 46ch;
+      margin: 0 0 24px;
       color: #57545f;
-      font-size: 18px;
+      font-size: 17px;
     }
 
     .stores {
@@ -71,9 +74,9 @@
       border: 1px solid #18171c;
       border-radius: 14px;
       color: #18171c;
+      font-weight: 650;
       text-align: center;
       text-decoration: none;
-      font-weight: 650;
     }
 
     .stores a:first-child {
@@ -81,14 +84,24 @@
       color: #fff;
     }
 
-    .stores a:hover {
-      opacity: 0.8;
-    }
+    .stores a:hover { opacity: 0.8; }
 
     .stores a:focus-visible {
       outline: 3px solid #6236cf;
       outline-offset: 4px;
     }
+
+    .features {
+      display: grid;
+      gap: 8px;
+      max-width: 48ch;
+      margin: 24px 0 0;
+      padding-inline-start: 20px;
+      color: #57545f;
+      font-size: 15px;
+    }
+
+    .features strong { color: #18171c; }
 
     .phone {
       width: 100%;
@@ -158,26 +171,20 @@
 
     @media (max-width: 760px) {
       .landing {
-        width: min(100%, 440px);
+        width: min(100%, 460px);
         grid-template-columns: minmax(0, 1fr);
         justify-items: center;
-        gap: 36px;
-        text-align: center;
+        gap: 32px;
       }
 
       .intro {
         width: 100%;
+        text-align: center;
       }
 
-      .logo,
-      .description,
-      .stores {
-        margin-inline: auto;
-      }
-
-      .phone {
-        max-width: 210px;
-      }
+      .logo, .description, .stores, .features { margin-inline: auto; }
+      .features { width: fit-content; text-align: left; }
+      .phone { max-width: 210px; }
     }
 
     @media (max-width: 440px) {
@@ -191,17 +198,15 @@
 <body>
   <main class="landing">
     <section class="intro" aria-labelledby="swipo-title">
-      <img class="logo"
-           src="./assets/swipo.png"
-           alt=""
-           width="88"
-           height="88">
+      <img class="logo" src="./assets/swipo.png" alt="" width="88" height="88">
 
       <h1 id="swipo-title">Swipo</h1>
+      <p class="tagline">Вдохновение в каждом свайпе</p>
 
       <p class="description">
-        Swipo — приложение для Android. Выбери удобный магазин,
-        чтобы открыть карточку приложения и установить Swipo на телефон.
+        Листай изображения влево и вправо, находи идеи для творчества
+        или просто отдыхай за просмотром красивых работ. Сохраняй то,
+        что зацепило, и делись находками с другими.
       </p>
 
       <div class="stores">
@@ -212,15 +217,22 @@
           Скачать в RuStore
         </a>
       </div>
+
+      <ul class="features">
+        <li><strong>Лента по интересам.</strong> Swipo подбирает изображения под твой вкус.</li>
+        <li><strong>Избранное и коллекции.</strong> Ставь лайки и собирай свои подборки.</li>
+        <li><strong>Работы авторов.</strong> Открывай профили художников, фотографов и дизайнеров.</li>
+        <li><strong>Без рекламы.</strong> Минималистичный интерфейс, плавное перелистывание и тёмная тема.</li>
+      </ul>
     </section>
 
     <figure class="phone" aria-label="Макет телефона с логотипом Swipo">
       <div class="phone-screen">
         <div class="phone-placeholder">
           <img src="./assets/swipo.png" alt="" width="64" height="64">
-         <img class="phone-screenshot"
-     src="./assets/screen.png"
-     alt="Скриншот приложения Swipo"> </div>
+          <span class="phone-title">Swipo</span>
+          <span class="phone-caption">Визуальная лента для вдохновения</span>
+        </div>
       </div>
     </figure>
   </main>
