@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+        content="Swipo — приложение для Android. Скачайте Swipo в Google Play или RuStore.">
+  <title>Swipo — приложение для Android</title>
+  <link rel="icon" href="./assets/swipo.ico" type="image/x-icon">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(20px, 5vw, 56px);
+      background: #faf9fc;
+      color: #18171c;
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+
+    .landing {
+      width: min(100%, 860px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 248px;
+      align-items: center;
+      gap: clamp(32px, 7vw, 88px);
+    }
+
+    .logo {
+      display: block;
+      width: 88px;
+      height: 88px;
+      margin-bottom: 16px;
+      border-radius: 22px;
+      object-fit: contain;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(44px, 8vw, 68px);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+
+    .description {
+      max-width: 40ch;
+      margin: 16px 0 28px;
+      color: #57545f;
+      font-size: 18px;
+    }
+
+    .stores {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 420px;
+    }
+
+    .stores a {
+      display: grid;
+      place-items: center;
+      min-height: 48px;
+      padding: 12px 14px;
+      border: 1px solid #18171c;
+      border-radius: 14px;
+      color: #18171c;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 650;
+    }
+
+    .stores a:first-child {
+      background: #18171c;
+      color: #fff;
+    }
+
+    .stores a:hover {
+      opacity: 0.8;
+    }
+
+    .stores a:focus-visible {
+      outline: 3px solid #6236cf;
+      outline-offset: 4px;
+    }
+
+    .phone {
+      width: 100%;
+      max-width: 248px;
+      margin: 0;
+      padding: 8px;
+      border-radius: 36px;
+      background: #18171c;
+      box-shadow: 0 22px 50px #18171c26;
+    }
+
+    .phone-screen {
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      aspect-ratio: 9 / 19;
+      border-radius: 28px;
+      background: linear-gradient(160deg, #f8f2ff, #ede6fa);
+    }
+
+    .phone-screen::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      top: 10px;
+      left: 50%;
+      width: 48px;
+      height: 12px;
+      border-radius: 999px;
+      background: #18171c;
+      transform: translateX(-50%);
+    }
+
+    .phone-placeholder {
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .phone-placeholder img {
+      display: block;
+      border-radius: 16px;
+      object-fit: contain;
+    }
+
+    .phone-title {
+      font-size: 24px;
+      font-weight: 750;
+    }
+
+    .phone-caption {
+      color: #57545f;
+      font-size: 13px;
+    }
+
+    .phone-screenshot {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    @media (max-width: 760px) {
+      .landing {
+        width: min(100%, 440px);
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 36px;
+        text-align: center;
+      }
+
+      .intro {
+        width: 100%;
+      }
+
+      .logo,
+      .description,
+      .stores {
+        margin-inline: auto;
+      }
+
+      .phone {
+        max-width: 210px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .stores {
+        grid-template-columns: 1fr;
+        max-width: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="landing">
+    <section class="intro" aria-labelledby="swipo-title">
+      <img class="logo"
+           src="./assets/swipo.png"
+           alt=""
+           width="88"
+           height="88">
+
+      <h1 id="swipo-title">Swipo</h1>
+
+      <p class="description">
+        Swipo — приложение для Android. Выбери удобный магазин,
+        чтобы открыть карточку приложения и установить Swipo на телефон.
+      </p>
+
+      <div class="stores">
+        <a href="https://play.google.com/store/apps/details?id=ru.swipo.swipo&amp;hl=ru">
+          Скачать в Google Play
+        </a>
+        <a href="https://www.rustore.ru/catalog/app/ru.swipo.swipo">
+          Скачать в RuStore
+        </a>
+      </div>
+    </section>
+
+    <figure class="phone" aria-label="Макет телефона с логотипом Swipo">
+      <div class="phone-screen">
+        <div class="phone-placeholder">
+          <img src="./assets/swipo.png" alt="" width="64" height="64">
+         <img class="phone-screenshot"
+     src="./assets/screen.png"
+     alt="Скриншот приложения Swipo"> </div>
+      </div>
+    </figure>
+  </main>
+</body>
+</html>
